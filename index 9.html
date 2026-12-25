@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ستۆدیۆی دروستکردنی بانگهێشتنامە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700&family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=El+Messiri:wght@500;700&family=Great+Vibes&family=Lalezar&family=Mirza:wght@500;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Pacifico&family=Parisienne&family=Playfair+Display:wght@600;700&family=Rakkas&family=Readex+Pro:wght@400;600&family=Reem+Kufi:wght@500;700&family=Sacramento&family=Scheherazade+New:wght@400;700&family=Tajawal:wght@400;700&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #0f172a;
+    font-family: 'Noto Kufi Arabic', 'Tajawal', sans-serif;
+    color: #fff;
+    padding-bottom: 90px;
+    overflow-x: hidden;
+  }
+  /* Editor Panel */
+  #editorPanel {
+    max-width: 480px;
+    margin: 12px auto;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+  .panel-title {
+    text-align: center;
+    color: #eab308;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .section-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 12px;
+  }
+  .section-hdr {
+    font-size: 13px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .cat-btn {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 7px 4px;
+    font-size: 11px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .cat-btn.active {
+    background: #eab308;
+    color: #0f172a;
+    border-color: #eab308;
+  }
+  .tpl-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .tpl-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1e293b;
+    border: 1px solid #eab308;
+    color: #fef08a;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .tpl-del {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .btn-gold {
+    width: 100%;
+    background: linear-gradient(135deg, #eab308, #ca8a04);
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .btn-green {
+    width: 100%;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 8px;
+  }
+  .btn-blue {
+    width: 100%;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .inp-lbl {
+    display: block;
+    font-size: 11px;
+    color: #cbd5e1;
+    margin: 6px 0 3px;
+  }
+  .inp-box {
+    width: 100%;
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    padding: 8px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: center;
+  }
+  textarea.inp-box {
+    min-height: 75px;
+    text-align: left;
+    direction: ltr;
+    font-family: monospace;
+  }
+
+  /* Draggable Font & Color Toolbar */
+  #fontToolbar {
+    position: fixed;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.96);
+    border: 2px solid #eab308;
+    border-radius: 30px;
+    padding: 6px 10px;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    max-width: 96vw;
+    flex-wrap: wrap;
+    justify-content: center;
+    touch-action: none;
+  }
+  #tbDragHandle {
+    cursor: grab;
+    color: #eab308;
+    font-size: 16px;
+    padding: 0 4px;
+    user-select: none;
+    font-weight: bold;
+  }
+  .tb-btn {
+    background: #1e293b;
+    color: #eab308;
+    border: 1px solid #eab308;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #fontSelect {
+    background: #1e293b;
+    color: #fef08a;
+    border: 1px solid #eab308;
+    border-radius: 14px;
+    padding: 3px 6px;
+    font-size: 11px;
+    max-width: 115px;
+  }
+  #textColorPicker {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #eab308;
+    border-radius: 50%;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  /* Card Container */
+  #cardWrapper {
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .page-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    background-color: #f7f3eb;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    margin-bottom: 14px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .pg-ctrl {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 80;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #eab308;
+    border-radius: 20px;
+    padding: 3px 7px;
+    display: flex;
+    gap: 4px;
+  }
+  .pg-ctrl button {
+    border: none;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  /* Door Overlay */
+  #doorOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    max-width: 430px;
+    margin: 0 auto;
+    display: flex;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .door-half {
+    width: 50%;
+    height: 100%;
+    background-image: url('https://files.catbox.moe/5uonr4.jpeg');
+    background-size: 200% 100%;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+  #doorLeft { background-position: left center; }
+  #doorRight { background-position: right center; }
+  #doorOverlay.open #doorLeft { transform: translateX(-100%); }
+  #doorOverlay.open #doorRight { transform: translateX(100%); }
+  #doorOverlay.hidden { display: none; }
+  .door-title-box {
+    position: absolute;
+    bottom: 16%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 5010;
+    pointer-events: auto;
+  }
+
+  /* Editable Elements */
+  .editable {
+    position: absolute;
+    cursor: move;
+    user-select: text;
+    outline: none;
+    padding: 2px 6px;
+    border-radius: 6px;
+    z-index: 30;
+  }
+  .editable.selected {
+    outline: 1.5px dashed #eab308;
+    background: rgba(234, 179, 8, 0.08);
+  }
+  .client-mode .editable.selected { outline: none; background: none; }
+  .client-mode .pg-ctrl, .client-mode #editorPanel, .client-mode #fontToolbar, .client-mode #bottomCopyBar {
+    display: none !important;
+  }
+
+  /* Countdown */
+  .countdown-grid {
+    position: absolute;
+    top: 56%;
+    left: 8%;
+    right: 8%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    direction: ltr;
+    z-index: 35;
+  }
+  .cd-box {
+    background: rgba(255, 250, 240, 0.9);
+    border: 1.5px solid #d4af37;
+    border-radius: 10px;
+    padding: 6px 2px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  }
+  .cd-num {
+    position: relative;
+    display: block;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1e3a5f;
+  }
+  .cd-lbl {
+    position: relative;
+    display: block;
+    font-size: 11px;
+    color: #785a28;
+    margin-top: 2px;
+  }
+
+  /* Map & RSVP */
+  .map-frame-box {
+    position: absolute;
+    top: 30%;
+    left: 19%;
+    width: 62%;
+    height: 36%;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 25;
+  }
+  .map-frame-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .gps-btn {
+    position: absolute;
+    bottom: 18%;
+    left: 18%;
+    right: 18%;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    color: #fef08a;
+    border: 1.5px solid #eab308;
+    border-radius: 25px;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    z-index: 40;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .rsvp-box {
+    position: absolute;
+    top: 34%;
+    left: 14%;
+    right: 14%;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rsvp-inp {
+    width: 100%;
+    padding: 9px;
+    border: 1.5px solid #c5a059;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.92);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: center;
+    color: #1e293b;
+  }
+  .rsvp-send {
+    background: linear-gradient(135deg, #1e3a5f, #0f172a);
+    color: #fef08a;
+    border: 1.5px solid #eab308;
+    border-radius: 10px;
+    padding: 10px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  /* Bottom Copy Bar */
+  #bottomCopyBar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.95);
+    padding: 10px 14px;
+    z-index: 4000;
+    border-top: 1px solid #334155;
+  }
+  #bottomCopyBar button {
+    max-width: 430px;
+    margin: 0 auto;
+    display: block;
+  }
+  #musicBtn {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 6000;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(15,23,42,0.85);
+    border: 1.5px solid #eab308;
+    color: #eab308;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body data-wp="964770000000">
+
+<!-- Draggable Font & Color Toolbar -->
+<div id="fontToolbar">
+  <span id="tbDragHandle" title="ڕاکێشە بۆ هەر شوێنێک">⠿</span>
+  <select id="fontSelect" onchange="applyFont(this.value)">
+    <option value="'Noto Kufi Arabic', sans-serif">Noto Kufi (کوردی)</option>
+    <option value="'Amiri', serif">Amiri (شاهانە)</option>
+    <option value="'Aref Ruqaa', serif">Aref Ruqaa (ڕوقعه)</option>
+    <option value="'Cairo', sans-serif">Cairo (مۆدێرن)</option>
+    <option value="'Tajawal', sans-serif">Tajawal (ناسک)</option>
+    <option value="'Vazirmatn', sans-serif">Vazirmatn (کوردی)</option>
+    <option value="'Lalezar', cursive">Lalezar (ئەستوور)</option>
+    <option value="'Reem Kufi', sans-serif">Reem Kufi (کوفی)</option>
+    <option value="'Rakkas', cursive">Rakkas (هونەری)</option>
+    <option value="'Mirza', serif">Mirza (کلاسیک)</option>
+    <option value="'Scheherazade New', serif">Scheherazade (نەسخ)</option>
+    <option value="'El Messiri', sans-serif">El Messiri</option>
+    <option value="'Readex Pro', sans-serif">Readex Pro</option>
+    <option value="'Noto Naskh Arabic', serif">Noto Naskh</option>
+    <option value="'Great Vibes', cursive">Great Vibes (EN)</option>
+    <option value="'Alex Brush', cursive">Alex Brush (EN)</option>
+    <option value="'Allura', cursive">Allura (EN)</option>
+    <option value="'Parisienne', cursive">Parisienne (EN)</option>
+    <option value="'Dancing Script', cursive">Dancing Script (EN)</option>
+    <option value="'Sacramento', cursive">Sacramento (EN)</option>
+    <option value="'Pacifico', cursive">Pacifico (EN)</option>
+    <option value="'Cinzel', serif">Cinzel Royal (EN)</option>
+    <option value="'Playfair Display', serif">Playfair (EN)</option>
+  </select>
+  <input type="color" id="textColorPicker" value="#1e3a5f" onchange="applyTextColor(this.value)" title="ڕەنگی نووسین">
+  <button class="tb-btn" onclick="changeFontSize(-1)">A-</button>
+  <span id="fontSizeDisp" style="font-size:11px;color:#fff;min-width:28px;text-align:center;">20px</span>
+  <button class="tb-btn" onclick="changeFontSize(1)">A+</button>
+  <button class="tb-btn" onclick="nudgeEl(0,-4)">⬆️</button>
+  <button class="tb-btn" onclick="nudgeEl(0,4)">⬇️</button>
+  <button class="tb-btn" onclick="nudgeEl(-4,0)">⬅️</button>
+  <button class="tb-btn" onclick="nudgeEl(4,0)">➡️</button>
+  <button class="tb-btn" style="border-color:#ef4444;color:#ef4444;" onclick="closeToolbar()">✕</button>
+</div>
+
+<!-- Editor Control Panel -->
+<div id="editorPanel">
+  <div class="panel-title">⚙️ ستۆدیۆی دروستکردنی بانگهێشتنامە</div>
+
+  <!-- Saved Templates Vault -->
+  <div class="section-box">
+    <div class="section-hdr">📂 خەزێنەی دیزاینەکانم (بە کۆد)</div>
+    <div class="cat-grid">
+      <button class="cat-btn active" onclick="selectCategory('grad', this)">🎓 دەرچوون</button>
+      <button class="cat-btn" onclick="selectCategory('henna', this)">🌿 خەنەبەندان</button>
+      <button class="cat-btn" onclick="selectCategory('wedding', this)">💍 ژن هێنان</button>
+      <button class="cat-btn" onclick="selectCategory('birthday', this)">🎂 لەدایکبوون</button>
+    </div>
+    <div id="tplListContainer" class="tpl-list"></div>
+
+    <button class="btn-gold" onclick="toggleAddForm()">➕ زیادکردنی دیزاینی نوێ بە کۆد</button>
+    <div id="addTplForm" style="display:none; margin-top:8px; border-top:1px solid #334155; padding-top:8px;">
+      <label class="inp-lbl">بەشەکە هەڵبژێرە:</label>
+      <select id="newTplCat" class="inp-box">
+        <option value="grad">🎓 دەرچوون</option>
+        <option value="henna">🌿 خەنەبەندان</option>
+        <option value="wedding">💍 ژن هێنان</option>
+        <option value="birthday">🎂 لەدایکبوون</option>
+      </select>
+      <label class="inp-lbl">ناوی دیزاینەکە (بۆ نموونە: خەنەبەندان ١):</label>
+      <input type="text" id="newTplName" class="inp-box" placeholder="...ناوی دیزاین بنووسە">
+      <label class="inp-lbl">کۆدی تەواوی دیزاینەکە لێرە دابنێ (Paste):</label>
+      <textarea id="newTplCode" class="inp-box" placeholder="کۆدی HTMLـی دیزاینەکە لێرە پەیست بکە..."></textarea>
+      <button class="btn-green" style="margin-top:8px;" onclick="saveNewTemplate()">💾 پاشەکەوتکردنی دیزاین</button>
+    </div>
+
+    <button class="btn-blue" onclick="downloadMasterFile()">💾 دابەزاندنی فایلی index.html بە هەموو دیزاینەکانەوە</button>
+  </div>
+
+  <!-- Images & Client Settings -->
+  <div class="section-box">
+    <div class="section-hdr">🖼️ گۆڕینی وێنەکان و زانیاریی کڕیار</div>
+    <label class="inp-lbl">بەروار و کاتی ئاهەنگ (بۆ کاتژمێرە جوڵاوەکە):</label>
+    <input type="text" id="dateInput" class="inp-box" value="Dec 28, 2026 at 4:00 PM" oninput="updateCountdownTarget(this.value)">
+
+    <label class="inp-lbl">گۆڕینی وێنەی بەرگ و دەرگاکە (پەڕەی یەکەم):</label>
+    <input type="text" class="inp-box" placeholder="...لینکی وێنەی بەرگ" onchange="changeDoorImg(this.value)">
+
+    <label class="inp-lbl">گۆڕینی وێنەی پەڕەی ٢ (وێنەی کەسەکە / باکگراوند):</label>
+    <input type="text" class="inp-box" placeholder="...لینکی وێنە" onchange="changePageBg('pg1', this.value)">
+
+    <label class="inp-lbl">گۆڕینی وێنەی پەڕەی ٣ (ڕۆژژمێر و کاتژمێر):</label>
+    <input type="text" class="inp-box" placeholder="...لینکی وێنەی ڕۆژژمێر" onchange="changePageBg('pg2', this.value)">
+
+    <label class="inp-lbl">گۆڕینی وێنەی پەڕەی ٤ (باکگراوندی نەخشە):</label>
+    <input type="text" class="inp-box" placeholder="...لینکی باکگراوندی نەخشە" onchange="changePageBg('pg3', this.value)">
+
+    <label class="inp-lbl">گۆڕینی وێنەی ناو چوارگۆشەی نەخشەکە:</label>
+    <input type="text" class="inp-box" placeholder="...لینکی وێنەی نەخشە" onchange="if(this.value) document.getElementById('mapPreviewImg').src=this.value">
+
+    <label class="inp-lbl">گۆڕینی لۆکەیشن (نەخشەی Google Maps):</label>
+    <input type="text" id="mapUrlInput" class="inp-box" value="https://maps.google.com/?q=35.5668,45.4161" oninput="document.getElementById('gpsLink').href=this.value">
+
+    <label class="inp-lbl">گۆڕینی وێنەی پەڕەی ٥ (شیعر):</label>
+    <input type="text" class="inp-box" placeholder="...لینکی وێنەی شیعر" onchange="changePageBg('pg4', this.value)">
+
+    <label class="inp-lbl">گۆڕینی وێنەی پەڕەی ٦ (پشتڕاستکردنەوەی ئامادەبوون):</label>
+    <input type="text" class="inp-box" placeholder="...لینکی وێنەی کۆتایی" onchange="changePageBg('pg5', this.value)">
+
+    <label class="inp-lbl">ژمارە مۆبایل (واتساپ) یان ئیمێڵی کڕیار:</label>
+    <input type="text" id="whatsappInput" class="inp-box" value="9647700000000">
+
+    <label class="inp-lbl">دانانی موزیک (لینکی MP3):</label>
+    <input type="text" id="audioInput" class="inp-box" placeholder="https://files.catbox.moe/xxxxx.mp3">
+  </div>
+
+  <button class="btn-gold" onclick="previewDoor()">👁️ تاقیکردنەوەی کرانەوەی دەرگای سەرەتا</button>
+</div>
+
+<!-- Door Overlay (Closed initially in client-mode, hidden in editor until previewed) -->
+<div id="doorOverlay" class="hidden" onclick="openDoor()">
+  <div id="doorLeft" class="door-half"></div>
+  <div id="doorRight" class="door-half"></div>
+  <div class="door-title-box">
+    <div style="font-size:24px;font-weight:700;color:#fef08a;text-shadow:0 2px 8px rgba(0,0,0,0.8);">ئاهەنگی لانە</div>
+    <div style="font-size:13px;color:#fff;margin-top:4px;">پەنجە بنێ بۆ کردنەوەی بانگهێشتنامەکە</div>
+  </div>
+</div>
+
+<!-- Main Card Pages -->
+<div id="cardWrapper">
+  <!-- Page 1 -->
+  <div id="pg1" class="page-card" style="background-image:url('https://files.catbox.moe/uvuipk.jpeg');">
+    <div class="pg-ctrl">
+      <button style="background:#ef4444;color:#fff;" onclick="delPage(this)">🗑️</button>
+      <button style="background:#16a34a;color:#fff;" onclick="addTextToPg(this)">✏️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,1)">⬇️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,-1)">⬆️</button>
+    </div>
+    <div class="editable" style="top:64%;left:10%;width:80%;text-align:center;font-size:26px;font-weight:700;color:#1e3a5f;" contenteditable="true">ئاهەنگی لانە</div>
+    <div class="editable" style="top:73%;left:15%;width:70%;text-align:center;font-size:15px;color:#785a28;" contenteditable="true">دەرچووی زانکۆی سلێمانی</div>
+  </div>
+
+  <!-- Page 2: Calendar & Countdown -->
+  <div id="pg2" class="page-card" style="background-image:url('https://files.catbox.moe/rhnsfs.jpeg');">
+    <div class="pg-ctrl">
+      <button style="background:#ef4444;color:#fff;" onclick="delPage(this)">🗑️</button>
+      <button style="background:#16a34a;color:#fff;" onclick="addTextToPg(this)">✏️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,1)">⬇️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,-1)">⬆️</button>
+    </div>
+    <div class="editable" style="top:19%;left:20%;width:60%;text-align:center;font-size:28px;font-weight:700;color:#1e3a5f;" contenteditable="true">٢٠٢٦</div>
+    <div class="editable" style="top:25%;left:20%;width:60%;text-align:center;font-size:16px;font-weight:700;color:#785a28;" contenteditable="true">کانوونی یەکەم</div>
+    <div class="editable" style="top:49%;left:15%;width:70%;text-align:center;font-size:13px;color:#1e3a5f;" contenteditable="true">کاتژمێر: ٤:٠٠ـی ئێوارە<br>پارکی هەواری شار</div>
+
+    <div class="countdown-grid">
+      <div class="cd-box">
+        <span id="cd-days" class="cd-num editable" contenteditable="true">02</span>
+        <span class="cd-lbl editable" contenteditable="true">ڕۆژ</span>
+      </div>
+      <div class="cd-box">
+        <span id="cd-hours" class="cd-num editable" contenteditable="true">19</span>
+        <span class="cd-lbl editable" contenteditable="true">کاتژمێر</span>
+      </div>
+      <div class="cd-box">
+        <span id="cd-mins" class="cd-num editable" contenteditable="true">47</span>
+        <span class="cd-lbl editable" contenteditable="true">خولەک</span>
+      </div>
+      <div class="cd-box">
+        <span id="cd-secs" class="cd-num editable" contenteditable="true">20</span>
+        <span class="cd-lbl editable" contenteditable="true">چرکە</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3: Map -->
+  <div id="pg3" class="page-card" style="background-image:url('https://files.catbox.moe/nxj2gd.jpeg');">
+    <div class="pg-ctrl">
+      <button style="background:#ef4444;color:#fff;" onclick="delPage(this)">🗑️</button>
+      <button style="background:#16a34a;color:#fff;" onclick="addTextToPg(this)">✏️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,1)">⬇️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,-1)">⬆️</button>
+    </div>
+    <div class="editable" style="top:16%;left:15%;width:70%;text-align:center;font-size:20px;font-weight:700;color:#1e3a5f;" contenteditable="true">ناونیشانی ئاهەنگ</div>
+    <div class="editable" style="top:22%;left:15%;width:70%;text-align:center;font-size:13px;color:#785a28;" contenteditable="true">پارکی هەواری شار - مەسرەحی ڕۆم</div>
+    <div class="map-frame-box">
+      <img id="mapPreviewImg" src="https://files.catbox.moe/nxj2gd.jpeg" alt="Map">
+    </div>
+    <a id="gpsLink" class="gps-btn" href="https://maps.google.com/?q=35.5668,45.4161" target="_blank">📍 کردنەوەی نەخشە (GPS)</a>
+  </div>
+
+  <!-- Page 4: Poem -->
+  <div id="pg4" class="page-card" style="background-image:url('https://files.catbox.moe/ebrac5.jpeg');">
+    <div class="pg-ctrl">
+      <button style="background:#ef4444;color:#fff;" onclick="delPage(this)">🗑️</button>
+      <button style="background:#16a34a;color:#fff;" onclick="addTextToPg(this)">✏️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,1)">⬇️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,-1)">⬆️</button>
+    </div>
+    <div class="editable" style="top:34%;left:14%;width:72%;text-align:center;font-size:16px;line-height:1.9;color:#1e3a5f;" contenteditable="true">بە هاتنتان خۆشحاڵ دەبین<br>و ئاهەنگەکەمان ڕازاوەتر دەبێت<br>بە بوونی ئێوەی ئازیز</div>
+  </div>
+
+  <!-- Page 5: RSVP -->
+  <div id="pg5" class="page-card" style="background-image:url('https://files.catbox.moe/d4kiru.jpeg');">
+    <div class="pg-ctrl">
+      <button style="background:#ef4444;color:#fff;" onclick="delPage(this)">🗑️</button>
+      <button style="background:#16a34a;color:#fff;" onclick="addTextToPg(this)">✏️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,1)">⬇️</button>
+      <button style="background:#3b82f6;color:#fff;" onclick="movePage(this,-1)">⬆️</button>
+    </div>
+    <div class="editable" style="top:22%;left:15%;width:70%;text-align:center;font-size:19px;font-weight:700;color:#1e3a5f;" contenteditable="true">پشتڕاستکردنەوەی ئامادەبوون</div>
+    <div class="rsvp-box">
+      <input type="text" id="guestName" class="rsvp-inp" placeholder="ناوی بەڕێزتان بنووسە">
+      <input type="number" id="guestCount" class="rsvp-inp" placeholder="ژمارەی میوانەکان (بۆ نموونە: ٢)">
+      <button class="rsvp-send" onclick="sendRSVP()">ناردنی وەڵام لە ڕێگەی واتساپ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Copy Button -->
+<div id="bottomCopyBar">
+  <button class="btn-green" onclick="copyClientCode()">📋 کۆپیکردنی کۆدی ئامادەی کڕیار</button>
+</div>
+
+<!-- Music -->
+<audio id="bgAudio" loop></audio>
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<script id="SAVED_TEMPLATES_DATA" type="application/json">
+{"grad":[],"henna":[],"wedding":[],"birthday":[]}
+</script>
+
+<script id="mainScript">
+let currentCategory = 'grad';
+let savedTemplates = { grad: [], henna: [], wedding: [], birthday: [] };
+try {
+  const raw = document.getElementById('SAVED_TEMPLATES_DATA').textContent.trim();
+  if (raw) savedTemplates = JSON.parse(raw);
+} catch(e) {}
+
+let selectedEl = null;
+let targetTimestamp = new Date('2026-12-28T16:00:00').getTime();
+
+// Countdown Timer
+setInterval(() => {
+  const now = Date.now();
+  const diff = Math.max(0, targetTimestamp - now);
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const elD = document.getElementById('cd-days');
+  const elH = document.getElementById('cd-hours');
+  const elM = document.getElementById('cd-mins');
+  const elS = document.getElementById('cd-secs');
+  if (elD) elD.innerText = String(d).padStart(2, '0');
+  if (elH) elH.innerText = String(h).padStart(2, '0');
+  if (elM) elM.innerText = String(m).padStart(2, '0');
+  if (elS) elS.innerText = String(s).padStart(2, '0');
+}, 1000);
+
+function updateCountdownTarget(val) {
+  const parsed = Date.parse(val.replace(' at ', ' '));
+  if (!isNaN(parsed)) targetTimestamp = parsed;
+}
+
+// Category & Templates
+function selectCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderTemplateList();
+}
+
+function renderTemplateList() {
+  const box = document.getElementById('tplListContainer');
+  if (!box) return;
+  const list = savedTemplates[currentCategory] || [];
+  if (list.length === 0) {
+    box.innerHTML = '<div style="font-size:11px;color:#94a3b8;">هیچ دیزاینێک بۆ ئەم بەشە زیاد نەکراوە؛ کلیک لە دوگمە زێڕینەکە بکە.</div>';
+    return;
+  }
+  box.innerHTML = '';
+  list.forEach((item, idx) => {
+    const chip = document.createElement('div');
+    chip.className = 'tpl-item';
+    chip.innerHTML = `<span onclick="applySavedTemplate(${idx})">🎨 ${item.name}</span><button class="tpl-del" onclick="deleteSavedTemplate(${idx})">✕</button>`;
+    box.appendChild(chip);
+  });
+}
+
+function toggleAddForm() {
+  const f = document.getElementById('addTplForm');
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+}
+
+function saveNewTemplate() {
+  const cat = document.getElementById('newTplCat').value;
+  const name = document.getElementById('newTplName').value.trim();
+  const code = document.getElementById('newTplCode').value.trim();
+  if (!name || !code) {
+    alert('تکایە ناوی دیزاینەکە و کۆدەکە بنووسە!');
+    return;
+  }
+  if (!savedTemplates[cat]) savedTemplates[cat] = [];
+  savedTemplates[cat].push({ name: name, code: code });
+  document.getElementById('newTplName').value = '';
+  document.getElementById('newTplCode').value = '';
+  document.getElementById('addTplForm').style.display = 'none';
+  currentCategory = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('onclick').includes("'" + cat + "'"));
+  });
+  renderTemplateList();
+  alert('✅ دیزاینەکە پاشەکەوت کرا! بۆ ئەوەی لەناو فایلی index.html خۆی هەڵبگیرێت، دوگمە شینەکەی دابەزاندن دابگرە.');
+}
+
+function deleteSavedTemplate(idx) {
+  if (!confirm('ئەم دیزاینە بسڕێتەوە؟')) return;
+  savedTemplates[currentCategory].splice(idx, 1);
+  renderTemplateList();
+}
+
+function applySavedTemplate(idx) {
+  const item = savedTemplates[currentCategory][idx];
+  if (!item) return;
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(item.code, 'text/html');
+  const newWrap = doc.getElementById('cardWrapper') || doc.body;
+  if (newWrap) {
+    document.getElementById('cardWrapper').innerHTML = newWrap.innerHTML;
+    initAllEditables();
+    alert('✅ دیزاینی "' + item.name + '" بارکرا!');
+  }
+}
+
+function downloadMasterFile() {
+  const clone = document.documentElement.cloneNode(true);
+  const dataEl = clone.querySelector('#SAVED_TEMPLATES_DATA');
+  if (dataEl) dataEl.textContent = JSON.stringify(savedTemplates);
+  const blob = new Blob(['<!DOCTYPE html>
+' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'index.html';
+  a.click();
+}
+
+// Door & Images
+function previewDoor() {
+  const ov = document.getElementById('doorOverlay');
+  ov.classList.remove('hidden', 'open');
+}
+function openDoor() {
+  const ov = document.getElementById('doorOverlay');
+  ov.classList.add('open');
+  setTimeout(() => ov.classList.add('hidden'), 1200);
+}
+function changeDoorImg(url) {
+  if (!url) return;
+  document.getElementById('doorLeft').style.backgroundImage = `url('${url}')`;
+  document.getElementById('doorRight').style.backgroundImage = `url('${url}')`;
+}
+function changePageBg(pgId, url) {
+  const pg = document.getElementById(pgId);
+  if (pg && url) pg.style.backgroundImage = `url('${url}')`;
+}
+
+// Page Controls
+function delPage(btn) {
+  const pg = btn.closest('.page-card');
+  if (pg && confirm('ئەم پەڕەیە بسڕێتەوە؟')) pg.remove();
+}
+function movePage(btn, dir) {
+  const pg = btn.closest('.page-card');
+  const wrap = document.getElementById('cardWrapper');
+  if (dir === -1 && pg.previousElementSibling) wrap.insertBefore(pg, pg.previousElementSibling);
+  if (dir === 1 && pg.nextElementSibling) wrap.insertBefore(pg.nextElementSibling, pg);
+}
+function addTextToPg(btn) {
+  const pg = btn.closest('.page-card');
+  const ed = document.createElement('div');
+  ed.className = 'editable';
+  ed.contentEditable = 'true';
+  ed.innerText = 'نووسینەکەت لێرە بنووسە';
+  ed.style.cssText = 'top:45%;left:15%;width:70%;text-align:center;font-size:20px;font-weight:700;color:#1e3a5f;';
+  pg.appendChild(ed);
+  bindEditable(ed);
+}
+
+// Editable Selection, Drag & Font Toolbar
+function initAllEditables() {
+  document.querySelectorAll('.editable').forEach(bindEditable);
+}
+function bindEditable(el) {
+  el.addEventListener('click', (e) => {
+    if (document.body.classList.contains('client-mode')) return;
+    e.stopPropagation();
+    document.querySelectorAll('.editable').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedEl = el;
+    const tb = document.getElementById('fontToolbar');
+    tb.style.display = 'flex';
+    const fs = parseInt(window.getComputedStyle(el).fontSize) || 20;
+    document.getElementById('fontSizeDisp').innerText = fs + 'px';
+  });
+
+  // Touch drag for editable text
+  let startX, startY, origLeft, origTop, dragging = false;
+  el.addEventListener('touchstart', (e) => {
+    if (document.body.classList.contains('client-mode')) return;
+    const t = e.touches[0];
+    startX = t.clientX;
+    startY = t.clientY;
+    origLeft = el.offsetLeft;
+    origTop = el.offsetTop;
+    dragging = false;
+  }, { passive: true });
+  el.addEventListener('touchmove', (e) => {
+    if (document.body.classList.contains('client-mode')) return;
+    const t = e.touches[0];
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+      dragging = true;
+      el.style.left = (origLeft + dx) + 'px';
+      el.style.top = (origTop + dy) + 'px';
+    }
+  }, { passive: true });
+}
+
+function applyFont(fontVal) {
+  if (selectedEl) selectedEl.style.fontFamily = fontVal;
+}
+function applyTextColor(col) {
+  if (selectedEl) selectedEl.style.color = col;
+}
+function changeFontSize(delta) {
+  if (!selectedEl) return;
+  const cur = parseInt(window.getComputedStyle(selectedEl).fontSize) || 20;
+  const next = Math.max(10, Math.min(72, cur + delta));
+  selectedEl.style.fontSize = next + 'px';
+  document.getElementById('fontSizeDisp').innerText = next + 'px';
+}
+function nudgeEl(dx, dy) {
+  if (!selectedEl) return;
+  selectedEl.style.left = (selectedEl.offsetLeft + dx) + 'px';
+  selectedEl.style.top = (selectedEl.offsetTop + dy) + 'px';
+}
+function closeToolbar() {
+  document.getElementById('fontToolbar').style.display = 'none';
+  if (selectedEl) selectedEl.classList.remove('selected');
+  selectedEl = null;
+}
+
+// Make Font Toolbar Draggable anywhere on screen
+(function makeToolbarDraggable() {
+  const tb = document.getElementById('fontToolbar');
+  let sx, sy, ox, oy, active = false;
+  tb.addEventListener('touchstart', (e) => {
+    if (['SELECT', 'INPUT', 'BUTTON'].includes(e.target.tagName)) return;
+    const t = e.touches[0];
+    sx = t.clientX;
+    sy = t.clientY;
+    const rect = tb.getBoundingClientRect();
+    tb.style.transform = 'none';
+    tb.style.left = rect.left + 'px';
+    tb.style.top = rect.top + 'px';
+    ox = rect.left;
+    oy = rect.top;
+    active = true;
+  }, { passive: false });
+  tb.addEventListener('touchmove', (e) => {
+    if (!active) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    tb.style.left = (ox + (t.clientX - sx)) + 'px';
+    tb.style.top = (oy + (t.clientY - sy)) + 'px';
+  }, { passive: false });
+  tb.addEventListener('touchend', () => { active = false; });
+})();
+
+// RSVP & Music
+function sendRSVP() {
+  const name = document.getElementById('guestName').value.trim() || 'میوان';
+  const count = document.getElementById('guestCount').value.trim() || '1';
+  const wp = document.body.dataset.wp || '9647700000000';
+  const msg = encodeURIComponent(`سڵاو، من (${name}) ئامادە دەبم لە ئاهەنگەکەتان. ژمارەی میوان: ${count}`);
+  window.open(`https://wa.me/${wp}?text=${msg}`, '_blank');
+}
+function toggleMusic() {
+  const au = document.getElementById('bgAudio');
+  if (au.paused) au.play(); else au.pause();
+}
+
+// Copy Client Code
+function copyClientCode() {
+  const clone = document.documentElement.cloneNode(true);
+  clone.body.classList.add('client-mode');
+  clone.body.dataset.wp = document.getElementById('whatsappInput').value.trim();
+  const ov = clone.querySelector('#doorOverlay');
+  if (ov) ov.classList.remove('hidden', 'open');
+  clone.querySelectorAll('.editable').forEach(e => {
+    e.removeAttribute('contenteditable');
+    e.classList.remove('selected');
+  });
+  const mu = document.getElementById('audioInput').value.trim();
+  if (mu) {
+    clone.querySelector('#bgAudio').src = mu;
+    clone.querySelector('#musicBtn').style.display = 'flex';
+  }
+  const sc = clone.querySelector('#mainScript');
+  if (sc) {
+    sc.innerHTML = sc.innerHTML.replace('2026-12-28T16:00:00', new Date(targetTimestamp).toISOString().slice(0, 19));
+  }
+  navigator.clipboard.writeText('<!DOCTYPE html>
+' + clone.outerHTML).then(() => {
+    alert('✅ کۆدی کڕیار بە تەواوی کۆپی کرا!');
+  });
+}
+
+// Initialize on load
+renderTemplateList();
+initAllEditables();
+</script>
+</body>
+</html>
